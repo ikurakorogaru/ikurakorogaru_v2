@@ -23,6 +23,7 @@ local directories = {
 	},
 	["layer4"] = {
 		["window"] = "script.lib.layer4.window",
+		["command"] = "script.lib.layer4.command",
 	},
 }
 

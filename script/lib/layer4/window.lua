@@ -77,6 +77,7 @@ function w.window(args)
                 datas.hitOption.dir)
         else
             datas.cursor = hit.hit(datas.pos, right, up)
+            datas.rawcursor = datas.cursor:copy()
         end
         if datas.cursor ~= nil then
             datas.cursor = datas.cursor * 16
@@ -130,7 +131,7 @@ function w.window(args)
     returns.getPath = (function(self) return datas.moveOrigin end)
     returns.debug = {}
     returns.debug.getdata = (function(self) return datas end)
-    returns.debug.getRawHit = (function(self) return datas.cursor end)
+    returns.debug.getRawHit = (function(self) return datas.rawcursor end)
     returns.setHitOption = setHitOption
     returns.tick = tick
     returns.render = render

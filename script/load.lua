@@ -2,7 +2,7 @@ local directorys = {
     "script.script.setups",
     "script.lib.external.patpat",
     "script.script.mainmodel.head.wavemove", "script.script.actionwheel",
-    "script.script.test", "script.script.linemove", "script.script.command",
+    "script.script.test", "script.script.linemove", 
 }
 local errors = 0
 local errormsgs = {}

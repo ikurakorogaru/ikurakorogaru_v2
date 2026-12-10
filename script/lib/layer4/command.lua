@@ -1,6 +1,6 @@
-local ping = require("script.requires")["layer2"].ping
-local errorhandler = require("script.requires")["layer3"].errorhandler
-local stringutils = require("script.requires")["layer1"]["utils"]["string"]
+local ping = require("script.lib.layer2.ping")
+local errorhandler = require("script.lib.layer3.errorhandler")
+local stringutils = require("script.lib.layer1.utils.string")
 
 function events.chat_send_message(msg)
     local args = stringutils.split(msg, " ")
@@ -28,3 +28,5 @@ function events.chat_send_message(msg)
         return msg
     end
 end
+
+return {}

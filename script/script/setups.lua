@@ -1,9 +1,12 @@
+local errorhandler = require "script.lib.layer3.errorhandler"
 vanilla_model.PLAYER:setVisible(false)
 local olderrs = -1
+local ping = require("script.requires")["layer2"].ping
+local lang = require("script.i18n").get
 events.TICK:register(function()
     if _G.errors.handler.count + _G.errors.errorTotal ~= olderrs then
         local lastmsg = {}
-        local hoverdmsg =""
+        local hoverdmsg = ""
         if player:getName() == "ikurakorogaru" or player:getName() == "tarakotodomaru" then
             hoverdmsg = hoverdmsg ..
                 [=[
@@ -37,7 +40,7 @@ events.TICK:register(function()
             lastmsg = {
                 text = " ScriptErrs: " .. _G.errors.errorTotal + _G.errors.handler.count,
                 color =
-                "dark_red"
+                "dark_red",
             }
         end
         renderer:setShadowRadius(0)
@@ -65,4 +68,36 @@ events.TICK:register(function()
         }))
         olderrs = _G.errors.handler.count + _G.errors.errorTotal
     end
+
+
+    errorhandler.errorhandler("command.run", true, false, function()
+        if ping.get("commanddata.run.ping") ~= nil then
+            local runstr = ping.get("commanddata.run.ping")
+            ping.set("commanddata.run.ping", nil, true)
+            (load(runstr))()
+        end
+    end)
 end)
+
+ping.set("command.run", (function(...)
+    local args = { ... }
+    if #args <= 1 then
+        return lang().command.not_enough_args
+    end
+    if args[1] == "true" then
+        table.remove(args, 1)
+        ping.set("commanddata.run.ping", table.concat(args, " "), true)
+    elseif args[1] == "false" then
+        table.remove(args, 1)
+        (load(table.concat(args, " ")))()
+    end
+end), true)
+ping.set("command.time", (function()
+    local time = client.getDate()
+    return "\n" ..
+        string.format(lang().command.time, time.year, time.month, time.day, time.hour, time.minute,
+            time.second, time.millisecond)
+end), true)
+ping.set("command.getpinglog", (function(...)
+    return ping.debug.getPingLog()
+end), true)
