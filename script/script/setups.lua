@@ -1,8 +1,7 @@
-local errorhandler = require "script.lib.layer3.errorhandler"
+local errorhandler = require("script.requires")["layer3"].errorhandler
 vanilla_model.PLAYER:setVisible(false)
 local olderrs = -1
 local ping = require("script.requires")["layer2"].ping
-local lang = require("script.i18n").get
 events.TICK:register(function()
     if _G.errors.handler.count + _G.errors.errorTotal ~= olderrs then
         local lastmsg = {}
@@ -81,9 +80,6 @@ end)
 
 ping.set("command.run", (function(...)
     local args = { ... }
-    if #args <= 1 then
-        return lang().command.not_enough_args
-    end
     if args[1] == "true" then
         table.remove(args, 1)
         ping.set("commanddata.run.ping", table.concat(args, " "), true)
@@ -95,9 +91,9 @@ end), true)
 ping.set("command.time", (function()
     local time = client.getDate()
     return "\n" ..
-        string.format(lang().command.time, time.year, time.month, time.day, time.hour, time.minute,
+        string.format("現在の時間は\n%04d§7年 §r%02d§7月 §r%02d§7日 §r\n%02d§7時 §r%02d§7分 §r%02d§7.%03d秒 §rです。", time.year, time.month, time.day, time.hour, time.minute,
             time.second, time.millisecond)
 end), true)
 ping.set("command.getpinglog", (function(...)
-    return ping.debug.getPingLog()
+    return ping.getPingLog()
 end), true)

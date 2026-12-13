@@ -45,9 +45,9 @@ end
 directories = forallkeys(directories, function(k, v)
 	local tryto, msg = pcall(require, v)
 	if not tryto then
+		errortotal = errortotal + 1
+		errormsgs[errortotal] = msg
 		if host:isHost() then
-			errortotal = errortotal + 1
-			errormsgs[errortotal] = msg
 			print("§c(When loading) module Error ID. " .. v .. " : " .. k .. " :")
 			print(msg)
 		end

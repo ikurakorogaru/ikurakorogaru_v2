@@ -31,7 +31,7 @@ function w.window(args)
     datas.removed = false
     for k, v in ipairs(split.split(datas.rawpath, ".")) do
         if windowpart[v] == nil then
-            windowpart = windowpart:addPart(v)
+            windowpart = windowpart:newPart(v)
         else
             windowpart = windowpart[v]
         end
@@ -77,7 +77,7 @@ function w.window(args)
                 datas.hitOption.dir)
         else
             datas.cursor = hit.hit(datas.pos, right, up)
-            datas.rawcursor = datas.cursor:copy()
+            datas.rawcursor = (datas.cursor or vec(0, 0)):copy()
         end
         if datas.cursor ~= nil then
             datas.cursor = datas.cursor * 16
